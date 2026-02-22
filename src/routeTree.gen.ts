@@ -16,6 +16,7 @@ import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedAppUsersIndexRouteImport } from './routes/_authenticated/app/users/index'
 import { Route as AuthenticatedAppOrganizationsIndexRouteImport } from './routes/_authenticated/app/organizations/index'
 import { Route as AuthenticatedAppAdminsIndexRouteImport } from './routes/_authenticated/app/admins/index'
+import { Route as AuthenticatedAppOrganizationsOrgIdRouteImport } from './routes/_authenticated/app/organizations/$orgId'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
@@ -54,11 +55,18 @@ const AuthenticatedAppAdminsIndexRoute =
     path: '/app/admins/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAppOrganizationsOrgIdRoute =
+  AuthenticatedAppOrganizationsOrgIdRouteImport.update({
+    id: '/app/organizations/$orgId',
+    path: '/app/organizations/$orgId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
   '/auth/login': typeof AuthLoginRoute
   '/app/': typeof AuthenticatedAppIndexRoute
+  '/app/organizations/$orgId': typeof AuthenticatedAppOrganizationsOrgIdRoute
   '/app/admins/': typeof AuthenticatedAppAdminsIndexRoute
   '/app/organizations/': typeof AuthenticatedAppOrganizationsIndexRoute
   '/app/users/': typeof AuthenticatedAppUsersIndexRoute
@@ -67,6 +75,7 @@ export interface FileRoutesByTo {
   '/auth/login': typeof AuthLoginRoute
   '/': typeof AuthenticatedIndexRoute
   '/app': typeof AuthenticatedAppIndexRoute
+  '/app/organizations/$orgId': typeof AuthenticatedAppOrganizationsOrgIdRoute
   '/app/admins': typeof AuthenticatedAppAdminsIndexRoute
   '/app/organizations': typeof AuthenticatedAppOrganizationsIndexRoute
   '/app/users': typeof AuthenticatedAppUsersIndexRoute
@@ -77,6 +86,7 @@ export interface FileRoutesById {
   '/auth/login': typeof AuthLoginRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
+  '/_authenticated/app/organizations/$orgId': typeof AuthenticatedAppOrganizationsOrgIdRoute
   '/_authenticated/app/admins/': typeof AuthenticatedAppAdminsIndexRoute
   '/_authenticated/app/organizations/': typeof AuthenticatedAppOrganizationsIndexRoute
   '/_authenticated/app/users/': typeof AuthenticatedAppUsersIndexRoute
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth/login'
     | '/app/'
+    | '/app/organizations/$orgId'
     | '/app/admins/'
     | '/app/organizations/'
     | '/app/users/'
@@ -95,6 +106,7 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/'
     | '/app'
+    | '/app/organizations/$orgId'
     | '/app/admins'
     | '/app/organizations'
     | '/app/users'
@@ -104,6 +116,7 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/_authenticated/'
     | '/_authenticated/app/'
+    | '/_authenticated/app/organizations/$orgId'
     | '/_authenticated/app/admins/'
     | '/_authenticated/app/organizations/'
     | '/_authenticated/app/users/'
@@ -165,12 +178,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppAdminsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/app/organizations/$orgId': {
+      id: '/_authenticated/app/organizations/$orgId'
+      path: '/app/organizations/$orgId'
+      fullPath: '/app/organizations/$orgId'
+      preLoaderRoute: typeof AuthenticatedAppOrganizationsOrgIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
+  AuthenticatedAppOrganizationsOrgIdRoute: typeof AuthenticatedAppOrganizationsOrgIdRoute
   AuthenticatedAppAdminsIndexRoute: typeof AuthenticatedAppAdminsIndexRoute
   AuthenticatedAppOrganizationsIndexRoute: typeof AuthenticatedAppOrganizationsIndexRoute
   AuthenticatedAppUsersIndexRoute: typeof AuthenticatedAppUsersIndexRoute
@@ -179,6 +200,8 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
+  AuthenticatedAppOrganizationsOrgIdRoute:
+    AuthenticatedAppOrganizationsOrgIdRoute,
   AuthenticatedAppAdminsIndexRoute: AuthenticatedAppAdminsIndexRoute,
   AuthenticatedAppOrganizationsIndexRoute:
     AuthenticatedAppOrganizationsIndexRoute,

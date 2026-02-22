@@ -46,7 +46,8 @@ interface DataTableProps<T extends { id: string }> {
     skeletonRows?: number
     onLoadMore?: () => void
     hasMore?: boolean
-    isFetchingMore?: boolean
+    isFetchingMore?: boolean,
+onRowClick?: (row: T) => void,
     total?: number
     visibleRows?: number
 }
@@ -80,6 +81,7 @@ export function DataTable<T extends { id: string }>({
     onLoadMore,
     hasMore = false,
     isFetchingMore = false,
+    onRowClick,
     total,
     visibleRows = DEFAULT_VISIBLE,
 }: DataTableProps<T>) {
@@ -245,6 +247,8 @@ Array.from({ length: skeletonRows }).map((_, i) => (
                             onCancel={handleCancel}
                             onKeyDown={handleKeyDown}
                             onSelectRow={handleSelectRow}
+                              onRowClick={onRowClick}   // ✅ NEW
+
                         />
                     )
                 }

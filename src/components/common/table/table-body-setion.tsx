@@ -23,8 +23,8 @@ interface Props<T> {
     editingCell: { rowId: string; columnKey: keyof T } | null
     editValue: any
     allowEdit: boolean
-    allowRowSelection: boolean       // NEW
-    selectedIds: Set<string>         // NEW
+    allowRowSelection: boolean
+    selectedIds: Set<string>
     onCellClick: (
         rowId: string,
         columnKey: keyof T,
@@ -35,7 +35,8 @@ interface Props<T> {
     onSave: () => void
     onCancel: () => void
     onKeyDown: (e: React.KeyboardEvent) => void
-    onSelectRow: (rowId: string, checked: boolean) => void  // NEW
+    onSelectRow: (rowId: string, checked: boolean) => void
+    onRowClick?: (row: T) => void
 }
 
 export function TableBodySection<T extends { id: string }>({
@@ -52,6 +53,7 @@ export function TableBodySection<T extends { id: string }>({
     onCancel,
     onKeyDown,
     onSelectRow,
+    onRowClick
 }: Props<T>) {
     const isEditing = (rowId: string, columnKey: keyof T): boolean =>
         allowEdit &&
@@ -136,6 +138,8 @@ export function TableBodySection<T extends { id: string }>({
                     <TableRow
                         key={row.id}
                         data-selected={isRowSelected || undefined}
+                        onClick={() => onRowClick?.(row)}   
+
                         className={cn(
                             "transition-colors border-b hover:bg-transparent",
                             isRowSelected && "bg-muted/40"  // subtle selected tint

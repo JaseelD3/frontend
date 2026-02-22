@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react"
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, useNavigate } from "@tanstack/react-router"
 
 import { MainBody } from "@/components/common/layout/main-body"
 import { MainHeader } from "@/components/common/layout/main-header"
@@ -14,6 +14,7 @@ import { AddOrganizationSheet } from "./add"
 import { PageLoader } from "@/components/common/page-loader"
 import { PageHeaderSkeleton } from "@/components/common/skelton/page-header-skeleton"
 import { formatDate } from "@/lib/date-formatter"
+import { Route as OrgDetailsRoute } from "./$orgId"
 
 /**
  * TanStack File Route
@@ -98,7 +99,18 @@ function RouteComponent() {
     fetchNextPage,
     isFetchingNextPage,
   } = useGetOrganizationInfinite()
+const navigate = useNavigate()
 
+
+
+const handleRowClick = (row: Organization) => {
+    console.log("clicked", row.id)
+
+  navigate({
+    to: OrgDetailsRoute.to,
+    params: { orgId: row.id },
+  })
+}
   /**
    * Table views from backend
    */
@@ -174,6 +186,7 @@ function RouteComponent() {
                   onLoadMore={fetchNextPage}
                   hasMore={hasNextPage}
                   isFetchingMore={isFetchingNextPage}
+                  onRowClick={handleRowClick}
                   total={total}
                   allowEdit={false}
                 />
