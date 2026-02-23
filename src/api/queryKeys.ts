@@ -16,7 +16,7 @@ export const queryKeys = {
     list: ['organizations', 'list'] as const,
     infinite: ['organizations', 'list', 'infinite'] as const,
     details: ['organizations', 'details'],
-
+    users: (orgId: string) => ['organizations', orgId, 'users'],
     byId: (id: string) => ['organizations', id] as const,
   },
 

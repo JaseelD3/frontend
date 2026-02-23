@@ -15,6 +15,7 @@ import { PageLoader } from "@/components/common/page-loader"
 import { PageHeaderSkeleton } from "@/components/common/skelton/page-header-skeleton"
 import { formatDate } from "@/lib/date-formatter"
 import { Route as OrgDetailsRoute } from "./$orgId"
+import { OrganizationSheet } from "./components/org-form-sheet"
 
 /**
  * TanStack File Route
@@ -85,6 +86,8 @@ function mapViewColumns(viewColumns: any[]): DataColumn<Organization>[] {
 
 function RouteComponent() {
   const [openAdd, setOpenAdd] = useState(false)
+  const [open, setOpen] = useState(false)
+
 
   /**
    * Organizations infinite query
@@ -99,18 +102,18 @@ function RouteComponent() {
     fetchNextPage,
     isFetchingNextPage,
   } = useGetOrganizationInfinite()
-const navigate = useNavigate()
+  const navigate = useNavigate()
 
 
 
-const handleRowClick = (row: Organization) => {
+  const handleRowClick = (row: Organization) => {
     console.log("clicked", row.id)
 
-  navigate({
-    to: OrgDetailsRoute.to,
-    params: { orgId: row.id },
-  })
-}
+    navigate({
+      to: OrgDetailsRoute.to,
+      params: { orgId: row.id },
+    })
+  }
   /**
    * Table views from backend
    */
@@ -135,8 +138,12 @@ const handleRowClick = (row: Organization) => {
 
   return (
     <div className="flex flex-col h-screen overflow-hidden">
-      <MainHeader navigation="Home" currentPage="Organizations" />
+      <MainHeader
+        navigation={[
+          { label: "Home", link: "/app" },
+          { label: "Organizations" },
 
+        ]} />
       <MainBody fluid className="flex-1 min-h-0 flex flex-col gap-4">
         <div className="flex flex-col gap-1 p-4 flex-1 min-h-0 overflow-hidden">
 
@@ -146,14 +153,15 @@ const handleRowClick = (row: Organization) => {
           ) : (
             <div className="flex justify-between">
               <PageTitle
-                title="Organizations"
+                title="Organization's details"
                 description="List of all organizations"
                 total={total}
               />
 
               <CreateButton
                 label="Create Organization"
-                onClick={() => setOpenAdd(true)}
+                // onClick={() => setOpenAdd(true)}
+                onClick={() => setOpen(true)}
               />
             </div>
           )}
@@ -198,7 +206,11 @@ const handleRowClick = (row: Organization) => {
         </div>
       </MainBody>
 
-      <AddOrganizationSheet open={openAdd} onOpenChange={setOpenAdd} />
+      {/* <AddOrganizationSheet open={openAdd} onOpenChange={setOpenAdd} /> */}
+      <OrganizationSheet
+        open={open}
+        onOpenChange={setOpen}
+      />
     </div>
   )
 }

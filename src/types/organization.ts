@@ -94,3 +94,84 @@ export interface GetOrganizationDetailsResponse {
   message: string
   data: OrganizationDetails
 }
+
+
+export interface AddressFields {
+  primary?: string;
+  secondary?: string;
+}
+
+export interface TaxSettingsFields {
+  enabled?: boolean;
+  vatNumber?: string;
+  vatRegistrationDate?: string;
+  taxRegistrationLabel?: string;
+}
+
+
+/**
+ * Organization Users
+ * Matches backend response for /admin/orgs/{orgId}/users
+ */
+
+export type OrgUserStatus = "ACTIVE" | "INACTIVE" | string
+
+export interface OrganizationUser {
+  id: string
+  user_id: string
+  role_id: string
+  role_name: string
+  is_owner: boolean
+  is_default: boolean
+  status: OrgUserStatus
+  updated_at: string
+
+  // user info
+  email: string
+  full_name: string
+  avatar: string
+  phone: string
+}
+
+export interface OrganizationUsersResponse {
+  success?: boolean
+  message?: string
+  data: {
+    users: OrganizationUser[]
+    total: number
+    page: number
+    limit: number
+    hasMore: boolean
+    org_id: string
+  }
+}
+
+
+/**
+ * Edit Organization
+ * Matches backend PUT /admin/orgs/{orgId}
+ */
+// types/organization.ts
+
+export interface UpdateOrganizationPayload {
+  name?: string
+  industry?: string
+  language?: string
+  country?: string
+  state?: string
+  website_url?: string
+  logo_url?: string
+  currency?: string
+  fiscal_year?: string
+  timezone?: string
+  date_format?: string
+  time_format?: string
+  status?: OrgUserStatus
+  address?: Record<string, unknown>
+  tax_settings?: Record<string, unknown>
+}
+export interface UpdateOrganizationResponse {
+  success: boolean
+  message: string
+  data: string
+}

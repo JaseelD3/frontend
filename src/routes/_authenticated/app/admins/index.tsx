@@ -93,8 +93,13 @@ function RouteComponent() {
 
   return (
     <div className="flex flex-col h-full">
-      <MainHeader navigation="Home" currentPage="Admins" />
+<MainHeader
+  navigation={[
+    { label: "Home", link: "/" },
+    { label: "Admin", },
 
+  ]}
+/>
       <MainBody fluid className="flex-1 min-h-0 flex flex-col gap-4">
         <div className="flex flex-col gap-1 p-4 flex-1 min-h-0">
 

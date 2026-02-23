@@ -12,6 +12,8 @@ export const API_ENDPOINTS = {
     LIST: '/admin/orgs',
     CREATE: '/admin/orgs',
     DETAILS: (orgId: string) => `/admin/orgs/${orgId}`,
+    EDIT: (orgId: string) => `/admin/orgs/${orgId}`,
+    ORG_USERS:(orgId:string) => `/admin/orgs/${orgId}/users`
   },
   USERS: {
     LIST: '/admin/users',

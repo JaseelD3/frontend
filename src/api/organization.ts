@@ -1,4 +1,4 @@
-import { CreateOrganizationPayload, CreateOrganizationResponse, GetOrganizationDetailsResponse, GetOrganizationsResponse } from "@/types/organization";
+import { CreateOrganizationPayload, CreateOrganizationResponse, GetOrganizationDetailsResponse, GetOrganizationsResponse, OrganizationUsersResponse, UpdateOrganizationPayload, UpdateOrganizationResponse } from "@/types/organization";
 import apiClient from "./client";
 import { API_ENDPOINTS } from "./endpoints";
 
@@ -38,6 +38,37 @@ async createOrganization(
 
     return response.data
   }
+/**
+ * Get organization users
+ */
+async getOrganizationUsers(
+  orgId: string,
+  params: { page?: number; limit?: number } = {}
+): Promise<OrganizationUsersResponse> {
+
+  const response = await apiClient.get<OrganizationUsersResponse>(
+    API_ENDPOINTS.ORGS.ORG_USERS(orgId),
+    { params }
+  )
+
+  return response.data
 }
+
+
+async updateOrganization(
+  orgId: string,
+  payload: UpdateOrganizationPayload
+): Promise<UpdateOrganizationResponse> {
+
+  const response = await apiClient.put<UpdateOrganizationResponse>(
+    API_ENDPOINTS.ORGS.EDIT(orgId),
+    payload
+  )
+
+  return response.data
+}
+}
+
+
 
 export const organizationService = new OrganizationService();

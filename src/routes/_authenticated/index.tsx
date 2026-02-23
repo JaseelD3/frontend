@@ -12,8 +12,12 @@ export const Route = createFileRoute('/_authenticated/')({
 function RouteComponent() {
   return (
     <div className="flex flex-col h-full">
-      <MainHeader navigation="Home" currentPage="Dashboard" />
+    <MainHeader
+        navigation={[
+          { label: "Home", link: "/app" },
+      
 
+        ]} />
       <MainBody fluid className="flex-1 min-h-0 flex items-center justify-center">
         <div className="flex flex-col items-center gap-4 text-center p-6">
 

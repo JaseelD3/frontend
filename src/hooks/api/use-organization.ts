@@ -7,6 +7,10 @@ import type {
   GetOrganizationsResponse,
   OrganizationDetails,
   OrganizationList,
+  OrganizationUser,
+  OrganizationUsersResponse,
+  UpdateOrganizationPayload,
+  UpdateOrganizationResponse,
 } from "@/types/organization"
 import { queryKeys } from "@/api/queryKeys"
 
@@ -100,5 +104,85 @@ export function useGetOrganizationDetails(
     error: query.error,
     refetch: query.refetch,
     isSuccess: query.isSuccess,
+  }
+}
+
+export function useGetOrganizationUsersInfinite(
+  orgId: string,
+  enabled: boolean = true
+) {
+  const query = useInfiniteQuery<OrganizationUsersResponse>({
+    queryKey: queryKeys.organizations.users(orgId),
+
+    queryFn: ({ pageParam = 1 }) =>
+      organizationService.getOrganizationUsers(orgId, {
+        page: pageParam as number,
+        limit: PAGE_SIZE,
+      }),
+
+    initialPageParam: 1,
+
+    getNextPageParam: (lastPage) =>
+      lastPage?.data?.hasMore
+        ? lastPage.data.page + 1
+        : undefined,
+
+    enabled: enabled && !!orgId,
+  })
+
+  /** ✅ SAFE DATA (same pattern as organizations) */
+  const users =
+    query.data?.pages
+      ?.flatMap((p) => p?.data?.users ?? [])
+      ?.filter((u): u is OrganizationUser => !!u && !!u.id) ?? []
+
+  const total = query.data?.pages?.[0]?.data?.total ?? 0
+
+  return {
+    users,
+    total,
+    isLoading: query.isLoading,
+    isFetchingNextPage: query.isFetchingNextPage,
+    isError: query.isError,
+    error: query.error,
+    hasNextPage: query.hasNextPage,
+    fetchNextPage: query.fetchNextPage,
+    isSuccess: query.isSuccess,
+  }
+}
+
+
+export function useUpdateOrganization(orgId: string) {
+  const queryClient = useQueryClient()
+
+  const mutation = useMutation<
+    UpdateOrganizationResponse,
+    Error,
+    UpdateOrganizationPayload
+  >({
+    mutationFn: (payload) =>
+      organizationService.updateOrganization(orgId, payload),
+
+    onSuccess: async () => {
+      /**
+       * Refresh org list + details
+       * Same pattern as createOrganization
+       */
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.organizations.infinite,
+      })
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.organizations.byId(orgId),
+      })
+    },
+  })
+
+  return {
+    updateOrganization: mutation.mutateAsync,
+    isUpdating: mutation.isPending,
+    isError: mutation.isError,
+    error: mutation.error,
+    isSuccess: mutation.isSuccess,
   }
 }
